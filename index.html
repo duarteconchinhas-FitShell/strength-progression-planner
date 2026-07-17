@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Strength Progression Planner</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Strength Progression Planner</h1>
+    <p class="subtitle">1RM estimation + periodized progression tables (linear, undulating, block)</p>
+  </header>
+
+  <main>
+    <section class="panel">
+      <h2>1. Estimate 1RM</h2>
+      <div class="row">
+        <label>Weight lifted (kg) <input type="number" id="weight" value="80"></label>
+        <label>Reps to failure <input type="number" id="reps" value="6"></label>
+      </div>
+      <div id="oneRmResults" class="summary"></div>
+    </section>
+
+    <section class="panel">
+      <h2>2. Generate progression</h2>
+      <div class="row">
+        <label>Estimated 1RM to use (kg) <input type="number" id="baseRm" value="95"></label>
+        <label>Weeks <input type="number" id="weeks" value="6" min="2" max="16"></label>
+        <label>Model
+          <select id="model">
+            <option value="linear">Linear periodization</option>
+            <option value="undulating">Daily undulating (3x/week)</option>
+            <option value="block">Block (accumulation → transmutation → realization)</option>
+          </select>
+        </label>
+      </div>
+      <button id="genBtn">Generate table</button>
+    </section>
+
+    <section class="panel">
+      <h2>3. Progression table</h2>
+      <table id="progTable">
+        <thead><tr><th>Week</th><th>Day</th><th>Phase</th><th>% 1RM</th><th>Target load (kg)</th><th>Sets × Reps</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <button id="exportBtn">Export CSV</button>
+    </section>
+  </main>
+
+  <footer>
+    <p>1RM formulas: Epley (1985), Brzycki (1993), Lombardi (1989) — averaged. Periodization ranges follow standard NSCA guidelines. Individualize based on athlete response.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
